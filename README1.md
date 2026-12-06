@@ -1,59 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gaming House Management & Booking System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Group Members
 
-## About Laravel
+- Toribio Titan Thedanulora (25.K4.0003)
+- Levy Jonathan Kristanto (25.K4.0002)
+- Timoteus Manjer Kawuryan (25.K4.0006)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Contributions of Each Member
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Toribio Titan Thedanulora (NIM: 25.K4.0003)
+**Role: Lead Programmer, Database Architecture & Backend Security**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Designed and implemented the MySQL relational database schema across 6 migrations (`users`, `categories`, `stations`, `addons`, `bookings`, and `booking_addon`) along with Eloquent models and `GamingHouseSeeder`.
+- Built manual session-based authentication in `AuthController` (`login`, `register`, `logout`) using `Auth::attempt()` and session regeneration.
+- Implemented role-based authorization via custom `RoleMiddleware` (`role:superadmin`, `role:admin,superadmin`, `role:user`) and configured route protection in `routes/web.php` and `bootstrap/app.php`.
+- Developed backend controllers (`UserManagementController`, `CategoryController`, `StationController`, `AddonController`, `User\BookingController`, and `Admin\ManageBookingController`), including transactional booking creation and anti-overlap schedule validation.
 
-## Learning Laravel
+### 2. Levy Jonathan Kristanto (NIM: 25.K4.0002)
+**Role: Frontend Architecture, Auth UI & Admin Master Views**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Created the master application layout in `resources/views/layouts/app.blade.php` using Bootstrap 5 CDN with dynamic role-based navigation menus and automated flash/validation alert handling.
+- Built the authentication interfaces (`auth/login.blade.php` and `auth/register.blade.php`) and the Superadmin user management views (`superadmin/users/index.blade.php`, `create.blade.php`, and `edit.blade.php`).
+- Developed the full CRUD views for Admin dynamic service customization across categories (`admin/categories/*`), gaming stations (`admin/stations/*`), and add-ons (`admin/addons/*`), supporting `multipart/form-data` image uploads and storage previews.
+- Prepared the project documentation in `README.md`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 3. Timoteus Manjer Kawuryan (NIM: 25.K4.0006)
+**Role: Booking Engine UI, Admin Operations Views & QA Testing**
 
-## Laravel Sponsors
+- Built the customer booking interfaces in `resources/views/user/bookings/` (`index.blade.php`, `create.blade.php`, and `show.blade.php`) featuring category filtering, active schedule references, and payment proof uploads.
+- Implemented real-time client-side price calculation in JavaScript on the booking form to dynamically compute station hourly rates, selected add-ons, quantities, and grand totals.
+- Developed the Admin booking queue and payment verification views in `resources/views/admin/bookings/` (`index.blade.php` and `show.blade.php`) with revenue statistics, status transition controls (`pending` → `confirmed` → `playing` → `completed`), and payment proof previews.
+- Conducted end-to-end integration testing across all three user roles.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Project Structure
+* `app/Http/Controllers/AuthController.php` - Manual session-based login, registration, and logout handler.
+* `app/Http/Controllers/Superadmin/UserManagementController.php` - Full CRUD controller for managing user accounts and roles.
+* `app/Http/Controllers/Admin/` - Controllers for dynamic service customization (`CategoryController`, `StationController`, `AddonController`) and booking operations (`ManageBookingController`).
+* `app/Http/Controllers/User/BookingController.php` - Customer booking controller with anti-conflict schedule validation and file upload handling.
+* `app/Http/Middleware/RoleMiddleware.php` - Custom middleware enforcing role-based access control (403 Forbidden).
+* `app/Models/` - Eloquent models (`User`, `Category`, `Station`, `Addon`, `Booking`) defining relationships and business logic.
+* `database/migrations/` - Schema definitions for all 6 relational tables.
+* `database/seeders/GamingHouseSeeder.php` - Initial data seeder for roles, categories, stations, and add-ons.
+* `resources/views/` - Bootstrap 5 Blade templates organized by role (`layouts/`, `auth/`, `superadmin/`, `admin/`, `user/`).
+* `routes/web.php` - Application routes grouped by authentication and role middleware.
+* `README.md` - Group members, contributions, project structure, setup instructions, and test credentials.
 
-### Premium Partners
+## Instructions for Setup & Testing
+1. Extract the project archive (or clone the repository) and navigate into the project directory:
+   ```bash
+   cd gaminghouse-final-project
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. Install PHP dependencies via Composer:
+   ```bash
+   composer install
+   ```
 
-## Contributing
+3. Copy the environment configuration file and generate the application key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Create an empty MySQL database named `gaminghouse_db` and configure your database credentials in `.env` (`DB_DATABASE=gaminghouse_db`, `DB_USERNAME=root`, `DB_PASSWORD=`).
 
-## Code of Conduct
+5. Run database migrations with seeders and create the storage symbolic link:
+   ```bash
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. Start the local Laravel development server:
+   ```bash
+   php artisan serve
+   ```
+   Access `http://127.0.0.1:8000` in your browser.
 
-## Security Vulnerabilities
+7. **Authentication & Security Test:** Attempt to access `/admin/bookings` or `/user/bookings` while logged out to verify automatic redirection to `/login` (401). Log in as a `user` and try accessing `/superadmin/users` or `/admin/stations` to verify `403 Forbidden` protection.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+8. **Admin Customization & Booking Flow Test:** Log in as `admin` to create or edit categories, stations (with image uploads), and add-ons. Then log in as `user` to book a station, test the anti-overlap schedule validation, and verify payment status transitions back in the `admin` panel.
 
-## License
+## Seeded Test Accounts
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role | Email | Password | Access Scope |
+| :--- | :--- | :--- | :--- |
+| **Superadmin** | `superadmin@gaminghouse.com` | `password123` 
+| Full user & role management plus all Admin features |
+
+| **Admin** | `admin@gaminghouse.com` | `password123` 
+| CRUD for Categories, Stations, Add-ons, and Booking verification |
+
+| **User** | `user@gaminghouse.com` | `password123` 
+| Browse stations, create bookings with add-ons, upload payment proof |
+
+---
+
