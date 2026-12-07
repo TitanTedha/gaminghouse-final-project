@@ -86,10 +86,8 @@
 | :--- | :--- | :--- | :--- |
 | **Superadmin** | `superadmin@gaminghouse.com` | `password123` 
 | Full user & role management plus all Admin features |
-
 | **Admin** | `admin@gaminghouse.com` | `password123` 
 | CRUD for Categories, Stations, Add-ons, and Booking verification |
-
 | **User** | `user@gaminghouse.com` | `password123` 
 | Browse stations, create bookings with add-ons, upload payment proof |
 
